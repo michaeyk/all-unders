@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}All Unders - Bet Slips{% endblock %}
+{% block content %}
+
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% else %}
+  <div class="d-flex justify-content-between align-items-center mb-4 no-print">
+    <div>
+      <h2 class="mb-1">Your Parlay Bet Slips</h2>
+      <span class="text-muted">
+        {{ games|length }} games &middot; {{ parlays|length }} parlays of {{ size }}
+        {% if requests_remaining %}&middot; API calls remaining: {{ requests_remaining }}{% endif %}
+      </span>
+    </div>
+    <div>
+      <a href="/" class="btn btn-outline-secondary me-2">Change Size</a>
+      <button onclick="window.print()" class="btn btn-success">Print Bets</button>
+    </div>
+  </div>
+
+  <div class="print-header">
+    <h2>All Unders - March Madness Parlays</h2>
+    <p>{{ games|length }} games &middot; {{ parlays|length }} parlays of {{ size }}</p>
+  </div>
+
+  {% for parlay in parlays %}
+    <div class="card mb-4 parlay-card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>Parlay #{{ parlay.number }}</strong>
+        {% if parlay.is_partial %}
+          <span class="badge bg-warning text-dark">Partial ({{ parlay.games|length }} legs)</span>
+        {% else %}
+          <span class="badge bg-info">{{ parlay.games|length }} legs</span>
+        {% endif %}
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+          <thead>
+            <tr>
+              <th>Matchup</th>
+              <th>Bet</th>
+              <th>O/U Line</th>
+              <th>Source</th>
+              <th>Game Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for game in parlay.games %}
+            <tr>
+              <td>{{ game.away_team }} @ {{ game.home_team }}</td>
+              <td><strong>UNDER</strong></td>
+              <td>{{ game.over_under_line }}</td>
+              <td class="text-muted">{{ game.bookmaker_source }}</td>
+              <td>{{ game.commence_time.strftime("%-m/%-d %-I:%M %p") }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endfor %}
+{% endif %}
+
+{% endblock %}

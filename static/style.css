@@ -1,0 +1,48 @@
+.parlay-card {
+  page-break-inside: avoid;
+}
+
+.print-header {
+  display: none;
+}
+
+@media print {
+  .no-print,
+  .navbar,
+  .badge {
+    display: none !important;
+  }
+
+  .print-header {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  body,
+  .card,
+  .table {
+    color: #000 !important;
+    background: #fff !important;
+  }
+
+  .card {
+    border: 1px solid #000 !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .card-header {
+    background: #eee !important;
+    color: #000 !important;
+    border-bottom: 1px solid #000 !important;
+  }
+
+  .table th,
+  .table td {
+    border-color: #999 !important;
+    color: #000 !important;
+  }
+
+  .parlay-card {
+    page-break-inside: avoid;
+  }
+}

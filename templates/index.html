@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}All Unders - Pick Your Parlay Size{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body text-center">
+        <h2 class="card-title mb-3">All Unders Parlay Builder</h2>
+
+        {% if error %}
+          <div class="alert alert-danger">{{ error }}</div>
+        {% elif games|length == 0 %}
+          <div class="alert alert-warning">No games with O/U lines found in the tournament window. Check back closer to tip-off.</div>
+        {% else %}
+          <p class="fs-5 mb-4">
+            <span class="badge bg-success fs-6">{{ games|length }}</span> games with O/U lines available
+          </p>
+
+          <form action="/parlays" method="get">
+            <label for="size" class="form-label">Games per parlay:</label>
+            <select name="size" id="size" class="form-select w-auto d-inline-block mx-2">
+              {% for n in range(2, games|length + 1) %}
+                <option value="{{ n }}" {% if n == 4 %}selected{% endif %}>{{ n }}</option>
+              {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-success btn-lg mt-3 d-block mx-auto">Build Parlays</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
