@@ -4,6 +4,13 @@ from parlay_engine import build_games_list, group_into_parlays
 
 app = Flask(__name__)
 
+# Pre-fetch odds on startup so first visitor doesn't wait
+with app.app_context():
+    try:
+        get_tournament_odds()
+    except Exception:
+        pass
+
 
 @app.route("/")
 def index():
