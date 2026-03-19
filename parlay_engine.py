@@ -1,3 +1,4 @@
+import random
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -38,7 +39,7 @@ def build_games_list(api_response):
             over_under_line=line,
             bookmaker_source=source,
         ))
-    games.sort(key=lambda g: g.commence_time)
+    random.shuffle(games)
     return games
 
 
